@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
     const amount = "₲" + new Intl.NumberFormat("es-PY", { maximumFractionDigits: 0 }).format((row as any).amount);
 
     // Admin panel link: requires admin sign-in; it never approves anything by itself.
-    const appUrl = Deno.env.get("PUBLIC_APP_URL") || "https://lumina-tarot.bolt.host";
+    const appUrl = (Deno.env.get("PUBLIC_APP_URL") || "https://lumina-tarot.bolt.host").replace(/\/+$/, "");
     const reviewUrl = `${appUrl}/admin`;
 
     const html = `
@@ -83,6 +83,7 @@ Deno.serve(async (req: Request) => {
         <li><strong>Estado:</strong> Pendiente de verificación</li>
       </ul>
       <p><a href="${reviewUrl}" style="display:inline-block;padding:10px 18px;background:#1a1a2e;color:#ffffff;border-radius:6px;text-decoration:none;">Revisar pago</a></p>
+      <p style="color:#666;font-size:12px;word-break:break-all;">Si el botón no funciona, copiá este enlace en tu navegador:<br/>${reviewUrl}</p>
       <p style="color:#666;font-size:12px;">Este enlace no aprueba ni rechaza nada por sí solo. Debe iniciar sesión como administrador y verificar el ingreso del dinero.</p>
     `;
 
