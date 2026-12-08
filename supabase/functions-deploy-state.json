@@ -12,6 +12,10 @@
     "process-queue": {
       "hasChanged": false,
       "hash": "46698a9f4f3b44e2b90280617906ce853b7c7e71f0105980078352bc66d7d84c"
+    },
+    "notify-admin-email": {
+      "hasChanged": false,
+      "hash": "aa8713ef7820e66b4b9892fba9c0a8bcffd936933ecedfccdf152166a7abf1fb"
     }
   }
 }

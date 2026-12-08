@@ -367,14 +367,13 @@ export async function request(path: string, body?: unknown, _key?: string): Prom
     return { qr, imageUrl: qr.image_data };
   }
 
-  // Submit payment notice ("Ya pagué")
+  // Submit payment notice ("Ya realicé mi pago") — name only
   if (path.includes('/payment-report') && path.startsWith('orders/') && body !== undefined) {
     const orderId = path.split('/')[1];
-    const b = body as { payer: string; reference: string };
+    const b = body as { payer: string };
     const { data, error } = await supabase.rpc('submit_payment_notice', {
       p_order_id: orderId,
       p_payer: b.payer,
-      p_reference: b.reference,
     });
     if (error) throw rpcError(error);
     return data;
@@ -385,7 +384,7 @@ export async function request(path: string, body?: unknown, _key?: string): Prom
     const orderId = path.split('/')[1];
     const { data, error } = await supabase
       .from('payment_notices')
-      .select('id, payer, reference, status, reject_note, created_at')
+      .select('id, payer, status, reject_note, created_at')
       .eq('order_id', orderId)
       .maybeSingle();
     if (error) throw new Error('No pudimos cargar el aviso de pago.');
@@ -463,11 +462,11 @@ export async function request(path: string, body?: unknown, _key?: string): Prom
   // Admin: approve order — enqueues generation persistently, then triggers a poll
   if (path.startsWith('admin/manual-payment/') && body !== undefined) {
     const orderId = path.split('/')[2];
-    const b = body as { action: string; reference: string; amount: number };
+    const b = body as { action: string; reference?: string; amount: number };
     if (b.action === 'approve') {
       const { data, error } = await supabase.rpc('admin_approve_order', {
         p_order_id: orderId,
-        p_reference: b.reference,
+        p_reference: b.reference ?? null,
         p_verified_amount: b.amount,
       });
       if (error) throw rpcError(error);

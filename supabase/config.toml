@@ -6,6 +6,10 @@ entrypoint = "./functions/deliver-reading/index.ts"
 verify_jwt = true
 entrypoint = "./functions/order-pdf/index.ts"
 
+[functions.notify-admin-email]
+verify_jwt = false
+entrypoint = "./functions/notify-admin-email/index.ts"
+
 [functions.process-queue]
 verify_jwt = false
 entrypoint = "./functions/process-queue/index.ts"
