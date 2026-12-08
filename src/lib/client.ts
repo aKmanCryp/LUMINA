@@ -292,7 +292,7 @@ export async function request(path: string, body?: unknown, _key?: string): Prom
   // Public endpoints
   if (path === 'daily' && body === undefined) {
     const date = dateKey();
-    return { date, items: SIGNS.map((s) => dailyFor(s.id, date)), mode: 'editorial-demo' };
+    return { date, items: SIGNS.map((s) => dailyFor(s.id, date)), mode: 'editorial' };
   }
   if (path === 'payments/config' && body === undefined) {
     return { mode: 'manual_qr', contentReady: false, availableAmounts: [] };

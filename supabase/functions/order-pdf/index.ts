@@ -162,7 +162,7 @@ function makePdf(report: Report, meta: { product: string; date: string; id: stri
   block("TU EXPERIENCIA ASTRAL", 9, "F2");
   block(report.title, 22, "F2", 42);
   block(
-    `${meta.product} - ${meta.date} - ${report.source === "openai" ? "Generado con IA" : "Demostración editorial"}`,
+    `${meta.product} - ${meta.date} - ${report.source === "openai" ? "Generado con IA" : "Informe editorial"}`,
     9,
   );
   y -= 8;

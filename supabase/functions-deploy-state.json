@@ -5,17 +5,17 @@
       "hasChanged": false,
       "hash": "56abe9978e9c8e18af58ac4244cbef5d89db0455aa69dae580b59ec62d71e896"
     },
+    "notify-admin-email": {
+      "hasChanged": false,
+      "hash": "aa8713ef7820e66b4b9892fba9c0a8bcffd936933ecedfccdf152166a7abf1fb"
+    },
     "order-pdf": {
       "hasChanged": false,
-      "hash": "a8b99dc03c7bf5a298ac0b05d9cb0dc7649740606d420ac129303be1135818f2"
+      "hash": "037c1705e5bbe4f350cd1020114171f2f6745740438b040b107b5ddae26e4aa9"
     },
     "process-queue": {
       "hasChanged": false,
       "hash": "46698a9f4f3b44e2b90280617906ce853b7c7e71f0105980078352bc66d7d84c"
-    },
-    "notify-admin-email": {
-      "hasChanged": false,
-      "hash": "aa8713ef7820e66b4b9892fba9c0a8bcffd936933ecedfccdf152166a7abf1fb"
     }
   }
 }
