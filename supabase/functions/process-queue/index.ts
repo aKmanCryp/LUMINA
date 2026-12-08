@@ -73,7 +73,6 @@ async function handleQueue(req: Request): Promise<Response> {
   }
 
   // Process it — reuse the same generation logic as deliver-reading
-  const simMode = Deno.env.get("SIMULATION_MODE") === "true";
   const isTestOrder = claimed.mode === "test";
   const useSimulation = simMode && isTestOrder;
 
